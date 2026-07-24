@@ -1,0 +1,20 @@
+{
+  "name": "interview-quest",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "setup": "npm --prefix ./src/frontend install",
+    "postinstall": "npm run setup",
+    "dev": "npm --prefix ./src/frontend run dev",
+    "build": "npm --prefix ./src/frontend run build",
+    "typecheck": "npm --prefix ./src/frontend run typecheck",
+    "check": "npm --prefix ./src/frontend run check",
+    "fix": "npm --prefix ./src/frontend run fix",
+    "preview": "npm --prefix ./src/frontend run preview"
+  }
+}

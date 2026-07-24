@@ -1,0 +1,23 @@
+{
+  "overview": "Interview Quest is a gamified interview preparation game with 100 levels of MCQ questions, coding challenges, timers, and a global leaderboard. Beat each level within 5 minutes to unlock the next, earn badges, and climb the rankings.",
+  "features": [
+    "100 progressive game levels with MCQs and coding challenges",
+    "5-minute countdown timer with auto-submit",
+    "Scoring system with time bonuses and speed rewards",
+    "Global leaderboard with rankings and player stats",
+    "User progress tracking with unlockable levels",
+    "Badges and rewards for reaching milestones",
+    "Mobile responsive modern UI"
+  ],
+  "category": "game",
+  "tags": [
+    "interview-prep",
+    "gamification",
+    "quiz",
+    "leaderboard",
+    "coding-challenges",
+    "mcq",
+    "education"
+  ],
+  "last_updated": "2026-04-09T15:19:16.678Z"
+}
