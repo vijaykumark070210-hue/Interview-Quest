@@ -17,7 +17,7 @@ This is the updated InterviewQuest project with the original React/Vite game flo
 - Added automatic weekly rollover every Monday. The rollover is applied the next time the app is opened and the previous week is archived.
 - Added an admin dashboard showing leading students, weekly scores, streaks, levels, total progress, and activity.
 - Added downloadable weekly CSV reports.
-- Added admin access to manually reset the weekly leaderboard. A report snapshot is archived before reset.
+- Added admin access at `/admin` (separate from student sign-in) to manually reset the weekly leaderboard. A report snapshot is archived before reset.
 - Replaced the old full-progress reset with a student-controlled single-level reset.
 - Added migration of the previous `interview-quest-progress` browser record into the first newly created student account.
 
@@ -54,8 +54,10 @@ npm run preview
 
 ## Admin login
 
+Open `http://localhost:5173/admin` (or `/admin` in the running app) and sign in with:
+
 ```text
-Character name: admin
+Admin name: admin
 Password: Admin@123
 ```
 

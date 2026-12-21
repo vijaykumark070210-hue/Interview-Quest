@@ -65,14 +65,16 @@ export function AdminPage() {
     () => accounts.filter((account) => account.role === "student"),
     [accounts],
   );
-  const currentRows = useMemo(
-    () =>
-      buildWeeklyReportRows(
-        selectedWeek === getWeekKey() ? undefined : selectedWeek,
-      ),
-    [selectedWeek, accounts],
-  );
-  const currentWeekRows = useMemo(() => buildWeeklyReportRows(), [accounts]);
+  const currentRows = useMemo(() => {
+    void accounts;
+    return buildWeeklyReportRows(
+      selectedWeek === getWeekKey() ? undefined : selectedWeek,
+    );
+  }, [selectedWeek, accounts]);
+  const currentWeekRows = useMemo(() => {
+    void accounts;
+    return buildWeeklyReportRows();
+  }, [accounts]);
   const leader = currentWeekRows[0];
   const activeThisWeek = currentWeekRows.filter(
     (student) => student.weeklyScore > 0,

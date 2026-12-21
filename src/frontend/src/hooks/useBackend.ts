@@ -2093,6 +2093,43 @@ const CODING_POOL: Array<Omit<CodingChallenge, "id" | "levelId">> = [
   },
 ];
 
+function shuffleOptions<T extends { id: string; text: string }>(
+  options: T[],
+  correctOptionId: string | undefined,
+  seed: number,
+  avoidCorrectId?: string,
+): { options: T[]; correctOptionId: string | undefined } {
+  if (!options.length || !correctOptionId) return { options, correctOptionId };
+  const ids = ["A", "B", "C", "D"];
+  let s = seed >>> 0;
+  const rand = () => {
+    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+    return s / 0x100000000;
+  };
+
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const arr = options.map((o) => ({ ...o }));
+    let rs = (s + attempt * 97) >>> 0;
+    const rrand = () => {
+      rs = (Math.imul(1664525, rs) + 1013904223) >>> 0;
+      return rs / 0x100000000;
+    };
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(rrand() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    const correctIndex = arr.findIndex((o) => o.id === correctOptionId);
+    const remapped = arr.map((o, i) => ({ ...o, id: ids[i] ?? o.id }));
+    const nextCorrectId =
+      correctIndex >= 0 ? (ids[correctIndex] ?? correctOptionId) : correctOptionId;
+    if (!avoidCorrectId || nextCorrectId !== avoidCorrectId || attempt === 11) {
+      return { options: remapped, correctOptionId: nextCorrectId };
+    }
+  }
+
+  return { options, correctOptionId };
+}
+
 /**
  * Deterministically pick 5 unique coding challenges for a given level.
  */
@@ -2103,11 +2140,22 @@ export function generateStaticCodingChallenges(
   const total = CODING_POOL.length;
   const start = ((n - 1) * 5) % total;
   const result: CodingChallenge[] = [];
+  let prevCorrectId: string | undefined;
   for (let i = 0; i < 5; i++) {
     const idx = (start + i) % total;
     const c = CODING_POOL[idx];
+    const shuffled = c.options
+      ? shuffleOptions(
+          c.options,
+          c.correctOptionId,
+          n * 1000 + idx * 31 + i + 17,
+          prevCorrectId,
+        )
+      : { options: c.options, correctOptionId: c.correctOptionId };
+    prevCorrectId = shuffled.correctOptionId;
     result.push({
       ...c,
+      ...shuffled,
       id: BigInt(n * 100 + i + 201),
       levelId: BigInt(n),
     });

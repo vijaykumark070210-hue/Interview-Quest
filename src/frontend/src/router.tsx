@@ -66,12 +66,10 @@ const LeaderboardPageRoute = createRoute({
 const AdminPageRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/admin",
-  beforeLoad: () => {
-    const account = getCurrentAccount();
-    if (!account) throw redirect({ to: "/login" });
-    if (account.role !== "admin") throw redirect({ to: "/" });
-  },
-  component: lazyRouteComponent(() => import("./pages/AdminPage"), "AdminPage"),
+  component: lazyRouteComponent(
+    () => import("./pages/AdminAccessPage"),
+    "AdminAccessPage",
+  ),
 });
 
 const routeTree = rootRoute.addChildren([

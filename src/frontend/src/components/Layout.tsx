@@ -43,9 +43,10 @@ export function Layout({ children }: LayoutProps) {
     : [];
 
   const handleLogout = async () => {
+    const wasAdmin = account?.role === "admin";
     logout();
     setMobileOpen(false);
-    await navigate({ to: "/login" });
+    await navigate({ to: wasAdmin ? "/admin" : "/login" });
   };
 
   return (
