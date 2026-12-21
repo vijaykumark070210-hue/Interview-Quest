@@ -1,9 +1,6 @@
 {
-  "compilerOptions": {
-    "strict": true,
-    "target": "ES2020",
-    "experimentalDecorators": true,
-    "strictPropertyInitialization": false,
-    "allowJs": true
-  }
+  "files": [],
+  "references": [
+    { "path": "./src/frontend" }
+  ]
 }
