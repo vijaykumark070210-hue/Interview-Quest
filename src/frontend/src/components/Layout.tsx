@@ -50,9 +50,9 @@ export function Layout({ children }: LayoutProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <header className="sticky top-0 z-40 bg-card border-b border-border shadow-game">
-        <div className="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+    <div className="min-h-screen w-full min-w-0 overflow-x-clip flex flex-col bg-background">
+      <header className="sticky top-0 z-40 w-full shrink-0 bg-card border-b border-border shadow-game">
+        <div className="max-w-7xl w-full mx-auto px-4 h-14 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
           <Link
             to={account?.role === "admin" ? "/admin" : account ? "/" : "/login"}
             className="flex items-center gap-2 group shrink-0"
@@ -65,7 +65,7 @@ export function Layout({ children }: LayoutProps) {
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-1 flex-1 justify-center">
+          <nav className="hidden md:flex items-center justify-center gap-1">
             {navLinks.map((link) => (
               <NavLink
                 key={link.to}
@@ -76,9 +76,9 @@ export function Layout({ children }: LayoutProps) {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center justify-self-end gap-3 min-w-0">
             {account && (
-              <div className="text-right leading-tight">
+              <div className="min-w-0 text-right leading-tight">
                 <div className="text-xs font-display font-bold">
                   {account.characterName}
                 </div>
@@ -107,7 +107,7 @@ export function Layout({ children }: LayoutProps) {
 
           {account && (
             <button
-              className="md:hidden p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-smooth"
+              className="md:hidden col-start-3 justify-self-end p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-smooth"
               onClick={() => setMobileOpen((value) => !value)}
               aria-label="Toggle menu"
               type="button"
@@ -150,14 +150,14 @@ export function Layout({ children }: LayoutProps) {
         )}
       </header>
 
-      <main className="flex-1 min-h-0 bg-background">{children}</main>
+      <main className="flex-1 min-h-0 min-w-0 w-full bg-background">{children}</main>
 
-      <footer className="bg-card border-t border-border py-4 px-4">
-        <div className="max-w-7xl mx-auto flex items-center justify-between text-xs text-muted-foreground">
+      <footer className="w-full shrink-0 bg-card border-t border-border py-4 px-4">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-muted-foreground">
           <span className="font-display font-semibold text-foreground">
             InterviewQuest
           </span>
-          <span>
+          <span className="max-w-full break-words">
             © {new Date().getFullYear()}. Built with love using InterviewQuest
           </span>
         </div>
